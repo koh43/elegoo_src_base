@@ -48,6 +48,12 @@ Feel free to start a discussion if you have innovative ideas to share! 😊
 
 ---
 
+## ☕ Support
+
+<a href="https://www.buymeacoffee.com/koh43" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee"></a>
+
+---
+
 ## ⭐ & 🍴
 If you find this repository helpful, click the ⭐ button to show your support!
 
