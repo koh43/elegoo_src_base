@@ -20,6 +20,7 @@ WiFiUDP udp;
 void setup() {
 	Serial.begin(115200);
 	Serial1.begin(115200, SERIAL_8N1, UART_RX_PIN, UART_TX_PIN);
+	Serial1.setTimeout(20);
 	camera_server.Init();
 	udp.begin(UDP_PORT);
 	pinMode(STATUS_LED_PIN, OUTPUT);
@@ -51,8 +52,11 @@ void loop() {
 	int packet_size = udp.parsePacket();
 	if (packet_size > 0) {
 		int len = udp.read(cmd_buffer, CMD_BUFFER_SIZE - 1);
+		if (len < (int)CMD_BUFFER_SIZE - 1 && (len == 0 || cmd_buffer[len - 1] != '\n')) {
+			cmd_buffer[len++] = '\n';
+		}
 		cmd_buffer[len] = '\0';
-		Serial1.write(cmd_buffer, strlen(cmd_buffer));
+		Serial1.write(cmd_buffer, len);
 		Serial.print("Sent to Arduino: ");
 		Serial.println(cmd_buffer);
 		// delay(5);

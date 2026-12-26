@@ -54,7 +54,7 @@ public:
 
 // IR remote controller functions
 #ifdef USE_IR_RM_CTRL
-    bool get_ir_rm_ctrl_input(IRrecv& irrecv, decode_results& results, uint8_t* ir_rm_ctrl_data);
+    bool get_ir_rm_ctrl_input(uint8_t* ir_rm_ctrl_data);
 #endif
 
 // Servo Control functions
@@ -106,9 +106,10 @@ public:
 
 // IMU
 #ifdef USE_IMU
-    void imu_update(char* imu_str);
-    void imu_set_offsets(const std::array<int16_t, 6>& offsets);
-    void imu_get_offsets(std::array<int16_t, 6>& offsets);
+    void imu_update(char* imu_str, size_t imu_str_size);
+    void imu_calibrate();
+    void imu_set_offsets(const int16_t offsets[6]);
+    void imu_get_offsets(int16_t offsets[6]);
 #endif
 
 // ========== private ==========

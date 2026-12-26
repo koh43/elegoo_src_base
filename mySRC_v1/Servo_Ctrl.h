@@ -10,7 +10,7 @@ constexpr unsigned int SERVO_DEGREE_PI_POS = 2400;
 constexpr uint8_t SERVO_INIT_ANGLE = 90;
 constexpr uint8_t SERVO_MIN_DEGREE = 0;
 constexpr uint8_t SERVO_MAX_DEGREE = 180;
-constexpr float SERVO_SPEED = 90 / 500; // 90 degrees per 500ms
+constexpr float SERVO_SPEED = 90.0f / 500.0f; // 90 degrees per 500ms
 
 class Servo_Ctrl {
 public:

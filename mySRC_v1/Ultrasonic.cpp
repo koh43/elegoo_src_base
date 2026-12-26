@@ -18,8 +18,8 @@ bool Ultrasonic::Distance(float* us_dist) {
     delayMicroseconds(10);
     digitalWrite(ULTRASONIC_TRIG_PIN, LOW);
 
-    // Measure duration of echo signal with a timeout of 30ms
-    float duration = pulseIn(ULTRASONIC_ECHO_PIN, HIGH, 30000); // Timeout in microseconds
+    // Measure duration of echo signal with a timeout of 12ms (about 2.06m max range)
+    float duration = pulseIn(ULTRASONIC_ECHO_PIN, HIGH, 12000); // Timeout in microseconds
     if (duration <= 0) { // Handle no response or invalid signal
         *us_dist = -1;
         return false;

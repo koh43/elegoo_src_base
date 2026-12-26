@@ -59,7 +59,7 @@ void Servo_Ctrl::TurnLeft() {
 
 void Servo_Ctrl::TurnRight() {
     uint8_t servo_angle = GetAngle();
-    if (servo_angle - 5 < SERVO_MIN_DEGREE) {
+    if (servo_angle < SERVO_MIN_DEGREE + 5) {
         servo_angle = SERVO_MIN_DEGREE;
     }
     else {

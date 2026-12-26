@@ -31,40 +31,7 @@ SmartCar::SmartCar() {
 }
 
 // Destructor
-SmartCar::~SmartCar() {
-#ifdef USE_ULTRASONIC
-    us_.~Ultrasonic();
-#endif
-
-#ifdef USE_IR_RM_CTRL
-    ir_recv_->~IR_receiver();
-#endif
-
-#ifdef USE_SERVO_CTRL
-    servo_ctrl_->~Servo_Ctrl();
-#endif
-
-#ifdef USE_VOLTAGE
-    volt_.~Voltage();
-#endif
-
-#ifdef USE_LED_CTRL
-    led_ctrl_.~LED_Ctrl();
-#endif
-
-#ifdef USE_KEY_DETECT
-    key_detect_.~Key_Detect();
-#endif
-
-#ifdef USE_LINE_TRACKER
-    line_tracker_.~LineTracker();
-#endif
-
-#ifdef USE_MOTOR_CTRL
-    motor_ctrl_.~Motor_Ctrl();
-#endif
-
-}
+SmartCar::~SmartCar() {}
 
 // Initialize the sensors
 void SmartCar::Init() {
@@ -117,7 +84,7 @@ bool SmartCar::get_us_dist(float* us_dist) {
 // IR remote controller
 #ifdef USE_IR_RM_CTRL
 bool SmartCar::get_ir_rm_ctrl_input(uint8_t* ir_rm_ctrl_data) {
-    return ir_recv_.get_sensor_data(ir_rm_ctrl_data);
+    return ir_recv_->CtrlrInput((char*)ir_rm_ctrl_data);
 }
 #endif
 
@@ -213,15 +180,19 @@ void SmartCar::move_motor(
 
 // IMU
 #ifdef USE_IMU
-void SmartCar::imu_update(char* imu_str) {
-    imu_->Update(imu_str);
+void SmartCar::imu_update(char* imu_str, size_t imu_str_size) {
+    imu_->Update(imu_str, imu_str_size);
 }
 
-void SmartCar::imu_set_offsets(const std::array<int16_t, 6>& offsets) {
+void SmartCar::imu_calibrate() {
+    imu_->Calibrate();
+}
+
+void SmartCar::imu_set_offsets(const int16_t offsets[6]) {
     imu_->setOffsets(offsets);
 }
 
-void SmartCar::imu_get_offsets(std::array<int16_t, 6>& offsets) {
+void SmartCar::imu_get_offsets(int16_t offsets[6]) {
     return imu_->getOffsets(offsets);
 }
 #endif

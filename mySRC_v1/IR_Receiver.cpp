@@ -1,3 +1,4 @@
+#ifdef USE_IR_RM_CTRL
 #include "IR_Receiver.h"
 
 // public
@@ -63,3 +64,4 @@ void IR_receiver::init_buttons_map() {
     };
 #endif
 }
+#endif // USE_IR_RM_CTRL

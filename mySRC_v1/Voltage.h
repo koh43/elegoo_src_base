@@ -9,7 +9,7 @@ Arduino ADCs are 10bits in general
 Analog sensor values are btw 0 to 1023
 Digital Voltage Values are btw 0-5V
 */
-constexpr float ADC_RESOLUTION = 5 / 1023;
+constexpr float ADC_RESOLUTION = 5.0f / 1023.0f;
 /*
 When you want to measure voltages above 5V, voltage dividers are used to map
 the voltage going into the board (board cannot accept voltages over 5V).

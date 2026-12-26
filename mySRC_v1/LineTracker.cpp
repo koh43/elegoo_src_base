@@ -31,7 +31,7 @@ void LineTracker::getAnalog(int* out, const char& dir) {
         *out = analogRead(LINE_TRACKER_PIN_M);
     }
     else if (tolower(dir) == 'l') {
-        *out = analogRead(LINE_TRACKER_PIN_R);
+        *out = analogRead(LINE_TRACKER_PIN_L);
     }
     else {
         Serial.println("Line Tracker has L, M, and R sensors...");

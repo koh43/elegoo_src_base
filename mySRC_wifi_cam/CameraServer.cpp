@@ -64,9 +64,9 @@ void CameraServer::Init() {
     // camera init
     esp_err_t err = esp_camera_init(&config);
     if (err != ESP_OK) {
-        Serial.printf("Camera init failed with error 0x%x", err);
-        return;
+        Serial.printf("Camera init failed with error 0x%x\n", err);
     }
+    else {
 
     sensor_t *s = esp_camera_sensor_get();
     // initial sensors are flipped vertically and colors are a bit saturated
@@ -98,6 +98,7 @@ void CameraServer::Init() {
     #if defined(LED_GPIO_NUM)
     setupLedFlash(LED_GPIO_NUM);
     #endif
+    }
 
     WiFi.begin(ssid_, password_);
     WiFi.setSleep(false);
@@ -114,7 +115,9 @@ void CameraServer::Init() {
     Serial.print(ip_address_);
     Serial.println("' to connect");
 
-    startCameraServer();
+    if (err == ESP_OK) {
+        startCameraServer();
+    }
 
     if (MDNS.begin(device_id_)) {
         Serial.println("mDNS responder started");
